@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebScraper | Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">⌕</div>
+            <div>
+                <h2>WebScraper</h2>
+                <small>PYTHON EXTRACTION TOOL</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/" class="nav-link active">▦ Dashboard</a>
+            <a href="#results" class="nav-link">◈ Extraction Results</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            Backend API
+            <small>Local server</small>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>Dashboard</h3>
+                <p>Website data extraction workspace</p>
+            </div>
+            <div class="api-status">
+                <span class="status-dot"></span>
+                API Connected
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h1>Website Data Extractor</h1>
+            <p>Enter a website URL to extract structured information.</p>
+        </section>
+
+        <!-- Scraping Form -->
+        <section class="scraper-card">
+            <label for="websiteUrl">Website URL</label>
+
+            <div class="input-group">
+                <input
+                    type="url"
+                    id="websiteUrl"
+                    placeholder="https://example.com"
+                    required
+                >
+                <button id="scrapeBtn" onclick="scrapeWebsite()">
+                    <span id="buttonText">⌕ Scrape Website</span>
+                </button>
+            </div>
+
+            <p class="helper-text">
+                Enter a publicly accessible HTTP or HTTPS webpage.
+            </p>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                Extracting website information...
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+        </section>
+
+        <!-- Website Information -->
+        <section id="results" class="results-section hidden">
+
+            <div class="website-info">
+                <div>
+                    <small>WEBSITE TITLE</small>
+                    <h2 id="websiteTitle">Website title</h2>
+                    <p id="websiteUrlDisplay"></p>
+                </div>
+                <span class="success-label">Extraction Complete</span>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Headings</span>
+                    <h2 id="headingCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Paragraphs</span>
+                    <h2 id="paragraphCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Links</span>
+                    <h2 id="linkCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Images</span>
+                    <h2 id="imageCount">0</h2>
+                </div>
+
+            </div>
+
+            <!-- Content Tabs -->
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Extracted Content</h2>
+                        <span id="totalItems">0 items</span>
+                    </div>
+
+                    <!-- Export Buttons -->
+                    <div class="export-buttons">
+                        <button onclick="downloadFile('csv')">
+                            ↓ Export CSV
+                        </button>
+
+                        <button onclick="downloadFile('excel')">
+                            ↓ Export Excel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="headings">Headings</button>
+                    <button class="tab" data-tab="paragraphs">Paragraphs</button>
+                    <button class="tab" data-tab="links">Links</button>
+                    <button class="tab" data-tab="images">Images</button>
+                </div>
+
+                <div id="tabContent" class="tab-content">
+                    <p class="empty-state">
+                        Your extracted information will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Python Web Scraper · Built with FastAPI and BeautifulSoup
+        </footer>
+
+    </main>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
