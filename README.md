@@ -1,4 +1,4 @@
-# Python Web Scraper
+# Python Web Scraper.
 
 A simple web-based application built with Python that extracts useful information from websites and allows users to export the results.
 
